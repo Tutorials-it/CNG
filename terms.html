@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNGRouteFinder — Terms & Conditions</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+<style>
+/* --- GLOBAL --- */
+body, html {
+  margin:0; padding:0; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background:#f0f2f5; color:#333;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+  width:280px;
+  height:100vh;
+  background:#fff;
+  box-shadow:2px 0 5px rgba(0,0,0,0.1);
+  position:fixed;
+  left:0;
+  top:0;
+  overflow-y:auto;
+  z-index:100;
+  transform:translateX(-280px);
+  transition:0.3s;
+}
+.sidebar.open {
+  transform:translateX(0);
+}
+
+.user-header {
+  background:#3cb396;
+  color:#fff;
+  padding:20px 15px;
+  border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+.user-details {
+  display:flex;
+  align-items:center;
+  margin-bottom:10px;
+}
+
+.avatar-icon {
+  font-size:30px;
+  background:white;
+  color:#3cb396;
+  border-radius:50%;
+  width:45px;
+  height:45px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-right:10px;
+}
+
+/* Menu */
+.menu-list { list-style:none; padding:0; margin:0; }
+.menu-item {
+  padding:12px 15px;
+  display:flex;
+  align-items:center;
+  cursor:pointer;
+  color:#333;
+  font-size:15px;
+}
+.menu-item i { margin-right:10px; color:#555; }
+.menu-item:hover { background:#f7f7f7; }
+.menu-item.active { background:#fcf4d7; }
+
+/* Footer rating */
+.rating-footer {
+  padding:15px;
+  margin:10px;
+  background:#e6f7df;
+  color:#38761d;
+  text-align:center;
+  border-radius:8px;
+  font-weight:600;
+}
+
+/* --- HEADER --- */
+.header {
+  position:fixed;
+  top:0; left:0; right:0;
+  height:56px;
+  display:flex;
+  align-items:center;
+  padding:10px 15px;
+  background:white;
+  box-shadow:0 1px 3px rgba(0,0,0,0.1);
+  z-index:50;
+}
+
+.menu-icon {
+  font-size:24px;
+  cursor:pointer;
+  margin-right:15px;
+}
+
+.page-title {
+  font-size:20px;
+  font-weight:600;
+}
+
+/* --- PAGE CONTENT --- */
+.page-content {
+  padding:80px 20px 20px 20px;
+  max-width:900px;
+  margin:auto;
+  transition:0.3s;
+}
+
+/* SHIFT EFFECT — Desktop only */
+@media (min-width: 769px) {
+  .shifted {
+    margin-left:280px !important;
+  }
+}
+
+/* Mobile — NO SHIFT */
+@media (max-width: 768px) {
+  .shifted { margin-left:0 !important; }
+}
+
+/* Terms Box */
+.terms-box {
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+.terms-box h2 { color:#3cb396; margin-top:0; }
+.terms-box p { margin-bottom:15px; font-size:15px; line-height:1.7; }
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+  <div class="user-header">
+    <div class="user-details">
+      <div class="avatar-icon">👤</div>
+      <div>
+        <div style="font-weight:bold;" id="username">VAISHNAVI</div>
+        <div id="useremail" style="opacity:0.8;font-size:14px;">user@example.com</div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="menu-list">
+    <li class="menu-item"><i class="fas fa-tachometer-alt"></i>Dashboard</li>
+    <li class="menu-item"><i class="fas fa-user"></i>Profile</li>
+    <li class="menu-item"><i class="fas fa-gift"></i>Get Subscription</li>
+    <li class="menu-item"><i class="fas fa-exchange-alt"></i>Transactions</li>
+    <li class="menu-item active"><i class="fas fa-file-alt"></i>Terms & Condition</li>
+    <li class="menu-item"><i class="fas fa-user-shield"></i>Privacy Policy</li>
+    <li class="menu-item"><i class="fas fa-share-alt"></i>Share</li>
+    <li class="menu-item"><i class="fas fa-sign-out-alt"></i>Logout</li>
+    <li class="menu-item"><i class="fas fa-trash-alt"></i>Delete Account</li>
+  </ul>
+
+  <div class="rating-footer">⭐ Give us 5 stars</div>
+</div>
+
+<!-- HEADER -->
+<div class="header shift-target" id="header">
+  <span class="menu-icon" id="menuBtn">☰</span>
+  <span class="page-title">Terms & Conditions</span>
+</div>
+
+<!-- CONTENT -->
+<div class="page-content shift-target" id="contentArea">
+
+  <div class="terms-box">
+    <h2>Terms & Conditions</h2>
+
+    <p>Welcome to CNGRouteFinder. By accessing or using this application, you agree to the following terms and conditions.</p>
+
+    <p><strong>1. Use of Service:</strong>  
+    This application helps users find CNG stations along their route. Information shown may vary and availability is not guaranteed.</p>
+
+    <p><strong>2. Location Access:</strong>  
+    The app may use GPS to enhance accuracy. You may disable this anytime in your device settings.</p>
+
+    <p><strong>3. User Responsibility:</strong>  
+    Users must ensure safe driving and avoid interacting with the app while the vehicle is in motion.</p>
+
+    <p><strong>4. Accuracy:</strong>  
+    The app uses third-party APIs and cannot guarantee 100% accuracy of station availability or routes.</p>
+
+    <p><strong>5. Changes to Terms:</strong>  
+    The company may modify these terms at any time without prior notice.</p>
+
+    <p>By using CNGRouteFinder, you acknowledge and accept these conditions.</p>
+  </div>
+
+</div>
+
+<script>
+// UNIVERSAL SIDEBAR TOGGLE
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+const shiftTargets = document.querySelectorAll(".shift-target");
+
+menuBtn.addEventListener("click", () => {
+  sidebar.classList.toggle("open");
+  shiftTargets.forEach(el => el.classList.toggle("shifted"));
+});
+
+// LOAD USER INFO
+const storedUser = JSON.parse(localStorage.getItem("cngUser")) || {};
+document.getElementById("username").textContent = storedUser.name || "VAISHNAVI";
+document.getElementById("useremail").textContent = storedUser.email || "user@example.com";
+
+// MENU CLICK ACTIONS
+document.querySelectorAll(".menu-item").forEach(item => {
+  item.addEventListener("click", () => {
+    const text = item.textContent.trim();
+
+    switch(text){
+      case "Dashboard": window.location.href="dashboard.html"; break;
+      case "Profile": window.location.href="profile.html"; break;
+      case "Get Subscription": window.location.href="subscription.html"; break;
+      case "Transactions": window.location.href="transactions.html"; break;
+      case "Terms & Condition": break;
+      case "Privacy Policy": window.location.href="privacy.html"; break;
+      case "Share": alert("Coming soon!"); break;
+      case "Logout": alert("Logout coming soon"); break;
+      case "Delete Account": alert("Feature coming soon"); break;
+    }
+  });
+});
+</script>
+
+</body>
+</html>

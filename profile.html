@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — CNGRouteFinder</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background: #f5f6fa;
+}
+
+/* HEADER */
+.header {
+  height: 58px;
+  background: #3cb396;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  font-size: 19px;
+  position: fixed;
+  left: 0; top: 0; right: 0;
+  z-index: 100;
+}
+.menu-icon { font-size: 26px; margin-right: 15px; cursor: pointer; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 270px;
+  background: #fff;
+  height: 100vh;
+  position: fixed;
+  left: -270px;
+  top: 0;
+  z-index: 200;
+  transition: 0.3s;
+  box-shadow: 2px 0 6px rgba(0,0,0,0.1);
+}
+.sidebar.open { left: 0; }
+
+.user-header {
+  background: #3cb396;
+  color: #fff;
+  padding: 22px;
+  text-align: center;
+}
+.user-header img {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 3px solid white;
+}
+.username { font-size: 18px; font-weight: bold; margin-top: 8px; }
+.user-email { font-size: 14px; opacity: 0.9; }
+
+/* MENU */
+.menu-list { list-style: none; padding: 0; margin: 0; }
+.menu-item {
+  padding: 14px 20px;
+  border-bottom: 1px solid #eee;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  cursor: pointer;
+}
+.menu-item:hover { background: #f5f5f5; }
+.menu-item.active { background: #dff7ee; font-weight: bold; }
+
+/* CONTENT */
+.container {
+  margin-top: 80px;
+  padding: 20px;
+  max-width: 550px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  color: #3cb396;
+  margin-bottom: 20px;
+}
+
+/* FORM */
+.input-group { margin-bottom: 18px; }
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+button {
+  width: 100%;
+  background: #3cb396;
+  border: none;
+  color: white;
+  font-size: 17px;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+button:hover { opacity: 0.9; }
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="user-header">
+    <img id="profilePic" src="https://i.ibb.co/7N0YsM8/user.png">
+    <div class="username" id="username">User</div>
+    <div class="user-email" id="useremail">user@example.com</div>
+  </div>
+
+  <ul class="menu-list">
+    <li class="menu-item" onclick="location.href='dashboard.html'"><i class="fa fa-home"></i> Dashboard</li>
+    <li class="menu-item active"><i class="fa fa-user"></i> Profile</li>
+    <li class="menu-item" onclick="location.href='terms.html'"><i class="fa fa-file-alt"></i> Terms & Condition</li>
+    <li class="menu-item" onclick="location.href='privacy.html'"><i class="fa fa-shield-halved"></i> Privacy Policy</li>
+    <li class="menu-item" onclick="location.href='subscription.html'"><i class="fa fa-gift"></i> Subscription</li>
+    <li class="menu-item" onclick="location.href='transactions.html'"><i class="fa fa-list"></i> Transactions</li>
+    <li class="menu-item" onclick="logout()"><i class="fa fa-sign-out-alt"></i> Logout</li>
+  </ul>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <span class="menu-icon" id="menuBtn">☰</span>
+  <span>Profile</span>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+  <h2 class="title">Edit Profile</h2>
+
+  <div class="input-group">
+    <label>Name</label>
+    <input type="text" id="pname">
+  </div>
+
+  <div class="input-group">
+    <label>Email</label>
+    <input type="email" id="pemail">
+  </div>
+
+  <div class="input-group">
+    <label>Phone</label>
+    <input type="text" id="pphone">
+  </div>
+
+  <button onclick="saveProfile()">Save Changes</button>
+</div>
+
+<script>
+// Sidebar Toggle
+document.getElementById("menuBtn").onclick = () => {
+  document.getElementById("sidebar").classList.toggle("open");
+};
+
+// Load Data
+const user = JSON.parse(localStorage.getItem("cngUser")) || {};
+
+document.getElementById("username").textContent = user.name || "User";
+document.getElementById("useremail").textContent = user.email || "user@example.com";
+
+document.getElementById("pname").value = user.name || "";
+document.getElementById("pemail").value = user.email || "";
+document.getElementById("pphone").value = user.phone || "";
+
+// Save Profile
+function saveProfile(){
+  const updated = {
+    name: document.getElementById("pname").value,
+    email: document.getElementById("pemail").value,
+    phone: document.getElementById("pphone").value
+  };
+  localStorage.setItem("cngUser", JSON.stringify(updated));
+  alert("Profile Updated Successfully!");
+  location.reload();
+}
+
+// Logout
+function logout(){
+  localStorage.removeItem("cngUser");
+  location.href = "login.html";
+}
+</script>
+</body>
+</html>

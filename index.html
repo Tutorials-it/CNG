@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNGRouteFinder — Home</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: #e9f7f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    /* Splash Screen */
+    #splash {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    #splash img {
+      width: 100px;
+      max-width: 30%;
+      margin-bottom: 20px;
+      animation: bounce 2s ease forwards;
+    }
+    #splash .quote {
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      max-width: 300px;
+      opacity: 0;
+      background: linear-gradient(90deg, #00b3a6, #008b78);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeIn 2s 1s forwards;
+      margin-bottom: 15px;
+    }
+
+    /* Loading dots animation (fade in/out loop) */
+    .dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+    .dots span {
+      width: 10px;
+      height: 10px;
+      background: #00b3a6;
+      border-radius: 50%;
+      opacity: 0;
+      animation: dotFade 1.5s infinite;
+    }
+    .dots span:nth-child(1) { animation-delay: 0s; }
+    .dots span:nth-child(2) { animation-delay: 0.3s; }
+    .dots span:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes dotFade {
+      0%, 20%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes bounce {
+      0% { transform: translateY(-50px); opacity: 0; }
+      50% { transform: translateY(10px); opacity: 1; }
+      100% { transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      #splash img { width: 80px; }
+      #splash .quote { font-size: 16px; }
+      .dots span { width: 8px; height: 8px; }
+    }
+    @media (max-width: 360px) {
+      #splash img { width: 70px; }
+      #splash .quote { font-size: 14px; }
+      .dots span { width: 6px; height: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="splash">
+  <img src="images/logo-splash.jpg" alt="CNGRouteFinder Logo">
+  <div class="quote">“Start your journey with CNGRouteFinder!”</div>
+  <div class="dots">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<script>
+  // Redirect to signup page after 4 seconds
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      window.location.href = "signup.html";
+    }, 2500);
+  });
+</script>
+</body>
+</html>

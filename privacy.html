@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNGRouteFinder — Privacy Policy</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+<style>
+/* --- Global Reset & Font --- */
+body, html {
+  margin:0; padding:0; height:100%; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background:#f0f2f5; color:#333;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  width:280px; height:100vh; background:#fff; box-shadow:2px 0 5px rgba(0,0,0,0.1);
+  position:fixed; left:0; top:0; overflow-y:auto; z-index:100; display:flex; flex-direction:column;
+  transition:0.3s; transform:translateX(-280px);
+}
+.sidebar.open { transform:translateX(0); }
+.user-header { background:#3cb396; color:#fff; padding:20px 15px; }
+.user-details { display:flex; align-items:center; margin-bottom:10px; }
+.avatar-icon { font-size:30px; background:white; color:#3cb396; border-radius:50%; width:45px; height:45px; display:flex; justify-content:center; align-items:center; margin-right:10px; }
+.name { font-weight:bold; font-size:16px; }
+.phone { font-size:14px; opacity:0.9; }
+.menu-list { list-style:none; margin:0; padding:0; flex-grow:1; }
+.menu-item { padding:12px 15px; font-size:15px; display:flex; align-items:center; color:#333; cursor:pointer; transition:0.2s; }
+.menu-item i { width:20px; margin-right:10px; text-align:center; }
+.menu-item:hover { background:#f7f7f7; }
+.menu-item.active { background:#fcf4d7; font-weight:600; }
+
+.rating-footer {
+  padding:15px; margin:10px; background:#e6f7df; border-radius:8px;
+  text-align:center; color:#3c763d; cursor:pointer; font-size:13px; font-weight:600;
+  display:flex; justify-content:center; align-items:center;
+}
+.rating-footer .star { font-size:18px; color:orange; margin-right:5px; }
+
+/* --- Header --- */
+.header {
+  height:56px; background:#fff; padding:10px 15px; position:fixed; left:0; right:0; top:0;
+  display:flex; align-items:center; box-shadow:0px 1px 3px rgba(0,0,0,0.1); z-index:50;
+}
+.header.shifted { left:280px; }
+.menu-icon { font-size:24px; cursor:pointer; margin-right:15px; }
+.dashboard-title { font-size:20px; font-weight:700; }
+
+/* --- Privacy Content --- */
+.page-content {
+  padding:80px 20px; max-width:900px; margin:auto; transition:0.3s;
+}
+.page-content.shifted { margin-left:300px; }
+
+.section-title {
+  font-size:24px;
+  font-weight:700;
+  margin-bottom:10px;
+  color:#3cb396;
+}
+
+.policy-card {
+  background:#fff; padding:25px; border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08); margin-bottom:20px;
+}
+
+.policy-card h3 {
+  font-size:18px; font-weight:700; margin-bottom:10px; color:#333;
+}
+
+.policy-card p {
+  margin:5px 0 12px; font-size:15px; color:#555; line-height:1.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <div class="user-header">
+    <div class="user-details">
+      <div class="avatar-icon">👤</div>
+      <div>
+        <div class="name" id="username">User Name</div>
+        <div class="phone" id="useremail">user@example.com</div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="menu-list">
+    <li class="menu-item"><i class="fas fa-home"></i>Dashboard</li>
+    <li class="menu-item"><i class="fas fa-user"></i>Profile</li>
+    <li class="menu-item"><i class="fas fa-gift"></i>Get Subscription</li>
+    <li class="menu-item"><i class="fas fa-exchange-alt"></i>Transactions</li>
+    <li class="menu-item"><i class="fas fa-file-alt"></i>Terms & Condition</li>
+    <li class="menu-item active"><i class="fas fa-user-shield"></i>Privacy Policy</li>
+    <li class="menu-item"><i class="fas fa-share-alt"></i>Share</li>
+    <li class="menu-item"><i class="fas fa-sign-out-alt"></i>Logout</li>
+    <li class="menu-item"><i class="fas fa-trash-alt"></i>Delete Account</li>
+  </ul>
+
+  <div class="rating-footer"><span class="star">⭐</span> Give us 5 stars</div>
+</div>
+
+<!-- Header -->
+<div class="header" id="header">
+  <span class="menu-icon" id="menuBtn">☰</span>
+  <span class="dashboard-title">Privacy Policy</span>
+</div>
+
+<!-- CONTENT -->
+<div class="page-content" id="pageContent">
+
+  <h2 class="section-title">Privacy Policy</h2>
+
+  <div class="policy-card">
+    <h3>1. Introduction</h3>
+    <p>CNGRouteFinder respects your privacy and is committed to protecting your personal data. This policy explains how we collect and use your information.</p>
+  </div>
+
+  <div class="policy-card">
+    <h3>2. Information We Collect</h3>
+    <p>• Name and email during registration<br>
+       • Location (for showing CNG pumps along your route)<br>
+       • Device information for app functionality</p>
+  </div>
+
+  <div class="policy-card">
+    <h3>3. How We Use Your Information</h3>
+    <p>• To show nearby CNG stations<br>
+       • To personalize your dashboard<br>
+       • To improve app performance</p>
+  </div>
+
+  <div class="policy-card">
+    <h3>4. Data Protection</h3>
+    <p>We ensure strict security measures to protect your personal data from unauthorized access.</p>
+  </div>
+
+  <div class="policy-card">
+    <h3>5. Third-Party Services</h3>
+    <p>The app uses Google Maps API to show routes and CNG stations. Your location data is handled securely by Google.</p>
+  </div>
+
+  <div class="policy-card">
+    <h3>6. Your Consent</h3>
+    <p>By using this app, you agree to our Privacy Policy terms.</p>
+  </div>
+
+  <div class="policy-card">
+    <h3>7. Contact Us</h3>
+    <p>If you have questions, contact us at: support@cngroutfinder.com</p>
+  </div>
+
+</div>
+
+<script>
+// Sidebar toggle
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+const header = document.getElementById("header");
+const pageContentDiv = document.getElementById("pageContent");
+
+menuBtn.addEventListener("click", () => {
+  sidebar.classList.toggle("open");
+  header.classList.toggle("shifted");
+  pageContentDiv.classList.toggle("shifted");
+});
+
+// User Info Load
+const storedUser = JSON.parse(localStorage.getItem("cngUser")) || {};
+document.getElementById("username").textContent = storedUser.name || "User Name";
+document.getElementById("useremail").textContent = storedUser.email || "user@example.com";
+
+// Sidebar navigation behavior
+const menuItems = document.querySelectorAll(".menu-item");
+menuItems.forEach(item => {
+  item.addEventListener("click", () => {
+
+    const page = item.textContent.trim();
+
+    switch(page){
+      case "Dashboard": window.location.href="dashboard.html"; break;
+      case "Profile": window.location.href="profile.html"; break;
+      case "Get Subscription": window.location.href="subscription.html"; break;
+      case "Transactions": window.location.href="transactions.html"; break;
+      case "Terms & Condition": window.location.href="terms.html"; break;
+      case "Privacy Policy": break;
+      case "Share": alert("Share coming soon!"); break;
+      case "Logout": alert("Logout coming soon!"); break;
+      case "Delete Account": alert("Delete feature coming soon!"); break;
+    }
+  });
+});
+</script>
+
+</body>
+</html>

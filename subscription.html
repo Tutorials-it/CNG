@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Subscription Plans — Petrolink</title>
+
+<!-- Poppins font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  :root{
+    --accent:#3cb396;
+    --accent-dark:#2e9f80;
+    --sidebar-w:280px;
+    --sidebar-w-mobile:240px;
+    --bg:#f0f2f5;
+    --card-bg:#fff;
+    --text:#222;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* header */
+  .header {
+    position:fixed;
+    left:0; right:0; top:0;
+    height:64px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:0 18px;
+    background:var(--card-bg);
+    box-shadow:0 1px 6px rgba(0,0,0,0.08);
+    z-index:1100;
+  }
+  .hambtn{
+    width:48px;height:48px;border-radius:10px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:20px;color:#333;cursor:pointer;border:none;background:transparent;
+  }
+  .page-title{ font-weight:600; font-size:18px; }
+
+  /* sidebar */
+  .sidebar{
+    position:fixed; left:0; top:0; bottom:0;
+    width:var(--sidebar-w);
+    transform:translateX(calc(-1 * var(--sidebar-w)));
+    background:var(--card-bg);
+    box-shadow:2px 0 10px rgba(0,0,0,0.06);
+    transition:transform .28s ease;
+    z-index:1200;
+    overflow:auto;
+  }
+  .sidebar.open{ transform:translateX(0); }
+
+  .user-header{
+    background:var(--accent);
+    color:#fff;
+    padding:18px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .avatar{
+    width:48px;height:48px;border-radius:10px;background:#fff;color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-weight:700;
+  }
+  .username{ font-weight:600; }
+  .useremail{ font-size:13px; opacity:.9; }
+
+  .menu {
+    list-style:none;padding:8px 0;margin:0;
+  }
+  .menu-item{
+    display:flex;align-items:center;gap:12px;padding:12px 16px;
+    color:#333;text-decoration:none;cursor:pointer;font-size:15px;
+  }
+  .menu-item:hover{ background:#fafafa; }
+  .menu-item.active{ background:#fcf4d7; font-weight:600; }
+
+  /* overlay */
+  .overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,0.45);
+    display:none;z-index:1150;
+  }
+  .overlay.show{ display:block; }
+
+  /* page content */
+  .page {
+    max-width:1200px;margin:0 auto;padding:100px 20px 40px;
+    transition:margin-left .28s ease;
+  }
+  .page.shifted{ margin-left:var(--sidebar-w); }
+
+  .section-title{
+    text-align:center;font-size:28px;font-weight:700;color:var(--text);
+    margin:0 0 8px;
+  }
+  .section-sub{ text-align:center;color:#666;margin-bottom:28px; }
+
+  /* grid */
+  .plans-grid{
+    display:grid;gap:22px;
+    grid-template-columns:repeat(3,1fr);
+    margin-bottom:28px;
+  }
+
+  .plan{
+    background:var(--card-bg);border-radius:12px;padding:22px;border:1px solid #e9e9e9;
+    display:flex;flex-direction:column;height:100%;box-shadow:0 6px 18px rgba(0,0,0,0.04);
+  }
+  .plan h4{ color:var(--accent);margin:0 0 6px;font-size:18px; }
+  .price{ font-size:32px;font-weight:700;margin:8px 0; }
+  .duration{ color:#666;margin-bottom:14px;font-size:13px; }
+  .features{ list-style:none;padding:0;margin:0 0 18px;flex:1; }
+  .features li{ margin-bottom:10px; display:flex; gap:8px; align-items:flex-start; color:#444; }
+  .features .ok{ color:var(--accent); }
+  .features .no{ color:#d9534f; }
+
+  .btn {
+    padding:10px 14px;border-radius:8px;border:0;font-weight:600;cursor:pointer;
+  }
+  .btn.primary{ background:var(--accent); color:#fff; }
+  .btn.ghost{ background:#fff;border:2px solid var(--accent); color:var(--accent); }
+
+  /* responsive */
+  @media (max-width:1100px){ .plans-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:720px){
+    :root{ --sidebar-w:var(--sidebar-w-mobile); }
+    .plans-grid{ grid-template-columns:1fr; max-width:520px;margin:0 auto; }
+    .page{ padding:92px 16px 30px; }
+    .page.shifted{ margin-left:0; } /* no shifting on mobile */
+  }
+</style>
+</head>
+<body>
+
+<!-- overlay -->
+<div id="overlay" class="overlay" aria-hidden="true"></div>
+
+<!-- sidebar -->
+<aside id="sidebar" class="sidebar" aria-label="Main menu">
+  <div class="user-header">
+    <div class="avatar">V</div>
+    <div>
+      <div class="username" id="username">Vaish</div>
+      <div class="useremail" id="useremail">vaish@example.com</div>
+    </div>
+  </div>
+
+  <nav>
+    <ul class="menu" role="menu">
+      <li class="menu-item" role="menuitem" onclick="location.href='dashboard.html'"><i class="fa-solid fa-tachometer-alt"></i> Dashboard</li>
+      <li class="menu-item" role="menuitem" onclick="location.href='profile.html'"><i class="fa-solid fa-user"></i> Profile</li>
+      <li class="menu-item" role="menuitem" onclick="location.href='terms.html'"><i class="fa-solid fa-file-lines"></i> Terms & Conditions</li>
+      <li class="menu-item active" role="menuitem" onclick="location.href='subscription.html'"><i class="fa-solid fa-gift"></i> Subscription</li>
+      <li class="menu-item" role="menuitem" onclick="location.href='transactions.html'"><i class="fa-solid fa-exchange-alt"></i> Transactions</li>
+      <li class="menu-item" role="menuitem" onclick="location.href='privacy.html'"><i class="fa-solid fa-user-shield"></i> Privacy Policy</li>
+      <li class="menu-item" role="menuitem" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</li>
+    </ul>
+  </nav>
+</aside>
+
+<!-- header -->
+<header class="header" role="banner">
+  <button class="hambtn" id="menuBtn" aria-label="Open menu">
+    <i class="fa-solid fa-bars" style="font-size:18px"></i>
+  </button>
+  <div class="page-title">Subscription</div>
+</header>
+
+<!-- main page -->
+<main id="page" class="page" role="main" aria-live="polite">
+  <h1 class="section-title">SUBSCRIPTION PLANS</h1>
+  <p class="section-sub">Choose a plan that fits your Petrolink usage. Start free, upgrade anytime.</p>
+
+  <section class="plans-grid" aria-label="Subscription plans">
+    <article class="plan" aria-labelledby="free-title">
+      <h4 id="free-title">Free Plan</h4>
+      <div class="price">₹0</div>
+      <div class="duration">1–20 Days</div>
+      <ul class="features">
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Basic route & pump data</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; View nearby pumps</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Voice navigation</li>
+        <li><span class="no"><i class="fa-solid fa-xmark"></i></span>&nbsp; Extended tracking</li>
+        <li><span class="no"><i class="fa-solid fa-xmark"></i></span>&nbsp; Offline access</li>
+      </ul>
+      <button class="btn ghost" onclick="selectPlan('free')">Get Started</button>
+    </article>
+
+    <article class="plan" aria-labelledby="28-title">
+      <h4 id="28-title">28 Days Plan</h4>
+      <div class="price">₹10</div>
+      <div class="duration">28 Days</div>
+      <ul class="features">
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; All app features</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Live availability</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Fuel filters</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Route alerts</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Priority support</li>
+      </ul>
+      <button class="btn primary" onclick="selectPlan('28')">Subscribe ₹10</button>
+    </article>
+
+    <article class="plan" aria-labelledby="84-title">
+      <h4 id="84-title">84 Days Plan</h4>
+      <div class="price">₹25</div>
+      <div class="duration">84 Days</div>
+      <ul class="features">
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; All 28-day benefits</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Real-time status</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Early features</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Monthly summary</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Dedicated support</li>
+      </ul>
+      <button class="btn primary" onclick="selectPlan('84')">Subscribe ₹25</button>
+    </article>
+  </section>
+
+  <section class="plans-grid-2" aria-hidden="false">
+    <article class="plan" aria-labelledby="120-title">
+      <h4 id="120-title">120 Days Plan</h4>
+      <div class="price">₹60</div>
+      <div class="duration">120 Days</div>
+      <ul class="features">
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Premium features</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Smart recommendations</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Route optimization</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Priority updates</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Special offers</li>
+      </ul>
+      <button class="btn primary" onclick="selectPlan('120')">Subscribe ₹60</button>
+    </article>
+
+    <article class="plan" aria-labelledby="363-title">
+      <h4 id="363-title">363 Days Plan</h4>
+      <div class="price">₹100</div>
+      <div class="duration">1 Year</div>
+      <ul class="features">
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Full access for 1 year</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; All premium features</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Fuel alerts</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; 24/7 support</li>
+        <li><span class="ok"><i class="fa-solid fa-check"></i></span>&nbsp; Rewards included</li>
+      </ul>
+      <button class="btn primary" onclick="selectPlan('363')">Subscribe ₹100</button>
+    </article>
+  </section>
+</main>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+  const page = document.getElementById('page');
+  const overlay = document.getElementById('overlay');
+
+  function openSidebar() {
+    sidebar.classList.add('open');
+    // desktop: shift page, mobile: show overlay
+    if (window.innerWidth > 768) {
+      page.classList.add('shifted');
+    } else {
+      overlay.classList.add('show');
+      overlay.style.display = 'block';
+    }
+  }
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    page.classList.remove('shifted');
+    overlay.classList.remove('show');
+    overlay.style.display = 'none';
+  }
+
+  menuBtn.addEventListener('click', () => {
+    if (sidebar.classList.contains('open')) closeSidebar();
+    else openSidebar();
+  });
+
+  overlay.addEventListener('click', closeSidebar);
+
+  // close sidebar on escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSidebar();
+  });
+
+  // ensure consistent state on resize
+  window.addEventListener('resize', () => {
+    overlay.style.display = 'none';
+    overlay.classList.remove('show');
+    if (window.innerWidth > 768) {
+      // if sidebar open keep it and shift page
+      if (sidebar.classList.contains('open')) page.classList.add('shifted');
+    } else {
+      page.classList.remove('shifted');
+    }
+  });
+
+  // mock user load (replace with real user data)
+  document.getElementById('username').textContent = (localStorage.cngUser && JSON.parse(localStorage.cngUser).name) || 'Vaish';
+  document.getElementById('useremail').textContent = (localStorage.cngUser && JSON.parse(localStorage.cngUser).email) || 'vaish@example.com';
+
+  // plan selection handler (stub)
+  function selectPlan(plan){
+    // Replace this stub with real payment/checkout integration
+    const mapping = { free:'Free (1-20 days)', '28':'28 days - ₹10', '84':'84 days - ₹25', '120':'120 days - ₹60', '363':'1 year - ₹100' };
+    alert('Selected plan: ' + (mapping[plan] || plan));
+  }
+
+  function logout(){
+    // Replace with real logout logic
+    alert('Logging out...');
+    // localStorage.removeItem('cngUser');
+    // location.href = 'login.html';
+  }
+</script>
+</body>
+</html>

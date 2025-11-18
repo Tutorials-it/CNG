@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNGRouteFinder — Dashboard</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+<style>
+/* --- Global Reset & Font --- */
+body, html {
+  margin:0; padding:0; height:100%; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background:#f0f2f5; line-height:1.6; color:#333;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  width:280px; height:100vh; background:#fff; box-shadow:2px 0 5px rgba(0,0,0,0.1);
+  position:fixed; left:0; top:0; overflow-y:auto; z-index:100; display:flex; flex-direction:column;
+  transition:0.3s; transform:translateX(-280px);
+}
+.sidebar.open { transform:translateX(0); }
+.user-header { background:#3cb396; color:#fff; padding:20px 15px; border-bottom:1px solid rgba(255,255,255,0.2);}
+.user-details { display:flex; align-items:center; margin-bottom:10px; }
+.avatar-icon { font-size:30px; background:white; color:#3cb396; border-radius:50%; width:45px; height:45px; display:flex; justify-content:center; align-items:center; margin-right:10px; }
+.name { font-weight:bold; font-size:16px; }
+.phone { font-size:14px; opacity:0.8; }
+.subscription-status { display:flex; align-items:center; font-size:14px; padding-top:5px; }
+.status-badge { padding:3px 8px; border-radius:4px; margin-left:8px; font-weight:bold; font-size:12px; }
+.inactive { background:#d9534f; color:#fff; }
+.menu-list { list-style:none; padding:0; margin:0; flex-grow:1; }
+.menu-item { display:flex; align-items:center; padding:12px 15px; cursor:pointer; font-size:15px; color:#333; transition:0.15s; }
+.menu-item i { width:20px; text-align:center; margin-right:10px; }
+.menu-item:hover { background:#f7f7f7; }
+.menu-item.active { background:#fcf4d7; font-weight:500; }
+.rating-footer { padding:15px; margin:10px; background:#e6f7df; color:#38761d; text-align:center; font-size:13px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-weight:600; }
+.rating-footer .star { color:orange; margin-right:5px; font-size:18px; }
+
+/* --- Header --- */
+.header {
+  position:fixed; top:0; left:0; right:0; padding:10px 15px; background:#fff;
+  display:flex; align-items:center; height:56px; box-shadow:0 1px 3px rgba(0,0,0,0.1); z-index:50;
+}
+.header.shifted { left:280px; }
+.menu-icon { font-size:24px; color:#333; cursor:pointer; margin-right:15px; }
+.dashboard-title { font-size:20px; font-weight:bold; color:#333; }
+
+/* --- Dashboard Content --- */
+.dashboard-content {
+  margin-left:0; padding:80px 30px 30px 30px; transition:0.3s;
+  display:flex; flex-direction:column; align-items:center; gap:40px;
+}
+.dashboard-content.shifted { margin-left:280px; }
+
+/* --- Feature Header --- */
+.feature-header { text-align:center; }
+.feature-header .icon { color:#3cb396; font-size:60px; margin-bottom:10px; }
+.feature-header h1 { font-size:36px; font-weight:700; margin:0; color:#333; }
+.feature-header p { font-size:16px; color:#6c757d; margin-top:5px; }
+
+/* --- Route Card --- */
+.route-card { background:#fff; padding:30px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.1); width:100%; max-width:600px; }
+.card-title { font-size:20px; font-weight:600; color:#555; margin-bottom:20px; display:flex; align-items:center; }
+.card-title i { color:#3cb396; margin-right:10px; }
+.form-group { margin-bottom:15px; }
+.form-group label { display:block; font-size:14px; font-weight:600; margin-bottom:5px; color:#333; }
+.form-group input { width:100%; padding:12px 15px; border:1px solid #ced4da; border-radius:8px; font-size:16px; }
+.form-group input:focus { border-color:#3cb396; box-shadow:0 0 0 0.2rem rgba(60,179,150,0.25); }
+.btn-find-route { width:100%; padding:14px; background-color:#3cb396; color:white; border:none; border-radius:8px; font-size:18px; font-weight:600; cursor:pointer; margin-top:10px; }
+.btn-find-route:hover { background-color:#329a82; }
+
+#map { width:100%; height:400px; margin-top:20px; border-radius:12px; }
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+  <div class="user-header">
+    <div class="user-details">
+      <div class="avatar-icon">👤</div>
+      <div class="info">
+        <div class="name" id="username">VAISHNAVI</div>
+        <div class="phone" id="useremail">user@example.com</div>
+      </div>
+    </div>
+    <div class="subscription-status">
+      <span>Subscription Status:</span>
+      <span class="status-badge inactive">INACTIVE</span>
+    </div>
+  </div>
+
+  <ul class="menu-list">
+    <li class="menu-item active"><i class="fas fa-tachometer-alt"></i>Dashboard</li>
+    <li class="menu-item"><i class="fas fa-user"></i>Profile</li>
+    <li class="menu-item"><i class="fas fa-gift"></i>Get Subscription</li>
+    <li class="menu-item"><i class="fas fa-exchange-alt"></i>Transactions</li>
+    <li class="menu-item"><i class="fas fa-file-alt"></i>Terms & Condition</li>
+    <li class="menu-item"><i class="fas fa-user-shield"></i>Privacy Policy</li>
+    <li class="menu-item"><i class="fas fa-share-alt"></i>Share</li>
+    <li class="menu-item"><i class="fas fa-sign-out-alt"></i>Logout</li>
+    <li class="menu-item"><i class="fas fa-trash-alt"></i>Delete Account</li>
+  </ul>
+
+  <div class="rating-footer"><span class="star">⭐</span> Give us 5 stars & Update to latest version</div>
+</div>
+
+<!-- Header -->
+<div class="header" id="header">
+  <span class="menu-icon" id="menuBtn">☰</span>
+  <span class="dashboard-title">Dashboard</span>
+</div>
+
+<!-- Dashboard Content -->
+<div class="dashboard-content" id="dashboardContent">
+
+  <div class="feature-header">
+    <div class="icon"><i class="fas fa-gas-pump"></i></div>
+    <h1>CNGRouteFinder</h1>
+    <p>Find CNG pumps along your travel route with real-time availability</p>
+  </div>
+
+  <div class="route-card">
+    <h3 class="card-title"><i class="fas fa-route"></i> Plan Your Route</h3>
+
+    <div class="form-group">
+      <label for="startingLocation">Starting Location</label>
+      <input type="text" id="startingLocation" placeholder="Enter starting location">
+    </div>
+
+    <div class="form-group">
+      <label for="destination">Destination</label>
+      <input type="text" id="destination" placeholder="Enter destination">
+    </div>
+
+    <button class="btn-find-route" id="findRouteBtn"><i class="fas fa-paper-plane"></i> Find Route</button>
+
+    <div id="map"></div>
+  </div>
+</div>
+
+<script>
+// Sidebar toggle
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+const header = document.getElementById("header");
+const dashboardContentDiv = document.getElementById("dashboardContent");
+
+menuBtn.addEventListener("click", () => {
+  sidebar.classList.toggle("open");
+  header.classList.toggle("shifted");
+  dashboardContentDiv.classList.toggle("shifted");
+});
+
+// Load User Info
+const storedUser = JSON.parse(localStorage.getItem("cngUser")) || {};
+document.getElementById("username").textContent = storedUser.name || "VAISHNAVI";
+document.getElementById("useremail").textContent = storedUser.email || "user@example.com";
+
+// Menu Item Click Handling
+const menuItems = document.querySelectorAll(".menu-item");
+menuItems.forEach(item => {
+  item.addEventListener("click", () => {
+    menuItems.forEach(i => i.classList.remove("active"));
+    item.classList.add("active");
+
+    const text = item.textContent.trim();
+    switch(text) {
+      case "Dashboard":
+        // Main dashboard is already visible
+        break;
+      case "Profile":
+        window.location.href = "profile.html";
+        break;
+      case "Get Subscription":
+        window.location.href = "subscription.html";
+        break;
+      case "Transactions":
+        window.location.href = "transactions.html";
+        break;
+      case "Terms & Condition":
+        window.location.href = "terms.html";
+        break;
+      case "Privacy Policy":
+        window.location.href = "privacy.html";
+        break;
+      case "Share":
+        alert("Share feature coming soon!");
+        break;
+      case "Logout":
+        alert("Logout feature coming soon!");
+        break;
+      case "Delete Account":
+        alert("Delete account feature coming soon!");
+        break;
+    }
+  });
+});
+
+// Initialize Google Map
+let map, directionsService, directionsRenderer, placesService, cngMarkers=[];
+function initMap() {
+  map = new google.maps.Map(document.getElementById("map"), {
+    zoom: 7,
+    center: {lat: 18.5204, lng: 73.8567} // Pune default
+  });
+
+  directionsService = new google.maps.DirectionsService();
+  directionsRenderer = new google.maps.DirectionsRenderer({map: map});
+  placesService = new google.maps.places.PlacesService(map);
+}
+
+// Find Route Button
+document.getElementById("findRouteBtn").addEventListener("click", () => {
+  const start = document.getElementById("startingLocation").value;
+  const end = document.getElementById("destination").value;
+
+  if(!start || !end){ alert("Enter start & destination"); return; }
+
+  directionsService.route({
+    origin: start,
+    destination: end,
+    travelMode: 'DRIVING'
+  }, (result, status) => {
+    if(status === 'OK'){
+      directionsRenderer.setDirections(result);
+      const path = result.routes[0].overview_path;
+      findCNGStations(path);
+    } else {
+      alert("Route not found: "+status);
+    }
+  });
+});
+
+// Find CNG stations along route
+function findCNGStations(path){
+  cngMarkers.forEach(m=>m.setMap(null));
+  cngMarkers=[];
+  for(let i=0;i<path.length;i+=5){
+    const location = path[i];
+    placesService.nearbySearch({
+      location: location,
+      radius: 3000,
+      keyword: "CNG",
+      type: ["gas_station"]
+    }, (results, status) => {
+      if(status==='OK' && results){
+        results.forEach(place=>{
+          const marker = new google.maps.Marker({
+            map: map,
+            position: place.geometry.location,
+            title: place.name,
+            icon: 'https://maps.google.com/mapfiles/ms/icons/green-dot.png'
+          });
+          cngMarkers.push(marker);
+
+          const availability = Math.random() > 0.3 ? "Available" : "Unavailable";
+          const infoContent = `
+            <div style="font-family:Arial;width:200px;">
+              <h3 style="margin:0;color:#3cb396;">${place.name}</h3>
+              <p style="margin:5px 0;">${place.vicinity || "Address not available"}</p>
+              <p><strong>Availability:</strong> ${availability}</p>
+              <p><strong>Rating:</strong> ${place.rating || "N/A"}</p>
+            </div>
+          `;
+          const infowindow = new google.maps.InfoWindow({content: infoContent});
+          marker.addListener("click", ()=>{ infowindow.open(map, marker); });
+        });
+      }
+    });
+  }
+}
+</script>
+
+<!-- Google Maps API Key -->
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap&libraries=places" async defer></script>
+
+</body>
+</html>
